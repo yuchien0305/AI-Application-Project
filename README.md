@@ -39,25 +39,18 @@
 每位員工每日模擬成本為 NT$250，製作產能為 50 杯。七日淨利目標 NT$12,000，評分權重為淨利 50%、需求滿足率 30%、備料利用率 20%。上述數值為遊戲規則，並非真實產業標準。淨利僅扣除備料及人事成本，不含租金等其他費用。
 
 ## 4\. 系統架構
-
 ```mermaid
 flowchart TD
-    A\\\[模擬歷史需求資料] --> B\\\[Random Forest 模型訓練]
-    B --> C\\\[需求預測模型]
-    D\\\[每日氣溫、天氣、平假日] --> C
-    C --> E\\\[備料與人力建議]
-    E --> F\\\[玩家經營決策]
-    D --> G\\\[獨立顧客需求模擬]
-    F --> H\\\[營運結算]
+    A[模擬歷史需求資料] --> B[Random Forest 模型訓練]
+    B --> C[需求預測模型]
+    D[每日氣溫、天氣、平假日] --> C
+    C --> E[備料與人力建議]
+    E --> F[玩家經營決策]
+    D --> G[獨立顧客需求模擬]
+    F --> H[營運結算]
     G --> H
-    H --> I\\\[七日績效與店長評級]
+    H --> I[七日績效與店長評級]
 ```
-
-* Streamlit：網頁介面與互動操作。
-* Python：模擬環境、庫存、人力、營運與績效計算。
-* scikit-learn：模型訓練及 MAE 評估。
-* joblib：模型儲存與載入。
-* GitHub：程式碼、資料與成果公開保存。
 
 ## 5\. AI 模型設計與評估
 
@@ -104,7 +97,7 @@ python -m pip install -r requirements.txt
 ### 訓練模型
 
 ```bash
-python ai\\\_model.py
+python ai_model.py
 ```
 
 此步驟會產生 `sales\\\_history.csv`、`demand\\\_model.joblib`、`model\\\_results.txt`。建議在自己的 Python 環境重新訓練，避免不同 scikit-learn 版本的模型相容性問題。
@@ -120,7 +113,7 @@ python -m streamlit run app.py
 ### 重現經營策略實驗
 
 ```bash
-python compare\\\_strategies.py
+python compare_strategies.py
 ```
 
 此步驟會產生三份策略比較結果檔案。不同套件版本可能造成模型結果略有差異。
@@ -151,11 +144,14 @@ python compare\\\_strategies.py
 * Random Forest 模型訓練結果
 * 三種經營策略比較結果
 
-<!--
-!\\\[遊戲畫面](evidence/game.png)
-!\\\[七日結算](evidence/final\\\_score.png)
-!\\\[模型訓練](evidence/model\\\_training.png)
-!\\\[策略比較](evidence/strategy\\\_comparison.png)
+
+![遊戲畫面](evidence/game.png)
+
+![七日結算](evidence/final_score.png)
+
+![模型訓練](evidence/model_training.png)
+
+![策略比較](evidence/strategy_comparison.png)
 
 ## 10\\. 研究限制與未來發展
 
