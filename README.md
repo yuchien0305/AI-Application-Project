@@ -142,11 +142,11 @@ python compare_strategies.py
 * 遊戲 AI 需求預測與備料介面
   ![遊戲畫面](evidence/game.png)
 * 七日經營挑戰 S 級結算
-  ![七日結算](evidence/final_score.png)
+  ![七日結算](evidence/final_score.jpg)
 * Random Forest 模型訓練結果
   ![模型訓練](evidence/model_training.png)
 * 三種經營策略比較結果
-  ![策略比較](evidence/strategy_comparison.png)
+  ![策略比較](evidence/strategy_comparison.jpg)
 
 
 
